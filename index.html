@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17365d"><meta name="description" content="بوابة محلية للبحث وإدارة بيانات الخريجين">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>بوابة الخريجين</title>
+</head>
+<body>
+<header><div><div class="brand">بوابة الخريجين</div><p>إدارة وبحث بيانات الخريجين</p></div><span id="status" class="status">جارٍ التشغيل</span></header>
+<main>
+<div class="privacy"><b>تنبيه الخصوصية:</b> تُحفظ البيانات على هذا الجهاز فقط. لا ترفع ملف بيانات الخريجين إلى استضافة عامة، ولا توجد مزامنة مع نسخة الكمبيوتر.</div>
+<section class="stats">
+<article><small>إجمالي الخريجين</small><strong id="total">0</strong></article>
+<article><small>أرقام الشهادات</small><strong id="certs">0</strong></article>
+<article><small>دون رقم شهادة</small><strong id="uncertified">0</strong></article>
+</section>
+<section class="panel">
+<div class="section-head"><h2>البحث عن خريج</h2><span id="count" class="muted"></span></div>
+<input id="q" type="search" placeholder="الاسم، رقم الجلوس، رقم الشهادة، الهاتف..." autocomplete="off">
+<div class="filters"><label>التخصص<select id="spec"><option value="">كل التخصصات</option></select></label><label>سنة التخرج<select id="year"><option value="">كل السنوات</option></select></label></div>
+<div id="list" class="results"></div>
+<div id="moreWrap" class="more-wrap hidden"><button id="more" class="btn light">عرض المزيد</button></div>
+</section>
+<section class="panel">
+<h2>إدارة قاعدة البيانات</h2>
+<div class="actions wrap">
+<button id="add" class="btn">إضافة خريج</button>
+<label class="btn light file-btn">استيراد بيانات الخريجين<input id="importData" type="file" accept="application/json,.json"></label>
+<button id="backup" class="btn light">تصدير نسخة احتياطية</button>
+<label class="btn light file-btn">استعادة نسخة احتياطية<input id="restore" type="file" accept="application/json,.json"></label>
+</div>
+<p class="hint">استيراد البيانات الأولية يضيف سجلات الخريجين إلى قاعدة الهاتف. أما الاستعادة فتستبدل قاعدة الهاتف بالنسخة الاحتياطية المحددة.</p>
+</section>
+<section id="editor" class="panel hidden">
+<div class="section-head"><h2 id="editorTitle">بيانات الخريج</h2><button id="cancel" class="icon-btn" aria-label="إغلاق">✕</button></div>
+<input id="eid" type="hidden">
+<div class="form-grid">
+<label class="wide">الاسم الرباعي<input id="name" required></label>
+<label>رقم جلوس الثانوية<input id="seat" inputmode="numeric"></label>
+<label>سنة الثانوية<input id="secondaryYear"></label>
+<label>رقم الشهادة (6 أرقام)<input id="certificate" inputmode="numeric" maxlength="6"></label>
+<label>التخصص<input id="specialty"></label>
+<label>سنة التخرج<input id="gradyear"></label>
+<label>المعدل التراكمي<input id="gpa" inputmode="decimal"></label>
+<label>الساعات التراكمية<input id="hours" inputmode="decimal"></label>
+<label>مجموع الدرجات<input id="totalGrades" inputmode="decimal"></label>
+<label>الجنس<input id="gender"></label>
+<label>الجنسية<input id="nationality"></label>
+<label>محافظة الميلاد<input id="birthGov"></label>
+<label>محافظة السكن<input id="resGov"></label>
+<label>رقم الهاتف<input id="phone" inputmode="tel"></label>
+<label>المؤسسة<input id="institution"></label>
+<label class="wide">ملاحظات<textarea id="notes" rows="3"></textarea></label>
+</div>
+<p class="hint">إدخال رقم شهادة يدوياً لا يعني اعتماده؛ سيظهر بحالة «مدخل يدوياً - يحتاج مراجعة». لا تنشئ أرقام الشهادات تلقائياً من هذه الشاشة.</p>
+<div class="actions"><button id="save" class="btn">حفظ البيانات</button><button id="delete" class="btn danger hidden">حذف السجل</button></div>
+</section>
+<footer>بوابة الخريجين — نسخة جوال مستقلة</footer>
+</main>
+<dialog id="details"><div class="section-head"><h2>تفاصيل الخريج</h2><button id="closeDetails" class="icon-btn">✕</button></div><div id="detailBody"></div><div class="actions"><button id="editFromDetails" class="btn">تعديل البيانات</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
